@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use or reference Metis, cite the repository and specific specification version."
+title: "Metis: An Open Computational Foundation"
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/isgr870/metis"
+abstract: >-
+  An early-stage open research and engineering project investigating a
+  computational foundation for heterogeneous and evolving architectures.
+keywords:
+  - parallel computing
+  - heterogeneous computing
+  - compiler architecture
+  - computational models
+  - information movement
