@@ -1,0 +1,8 @@
+; Two tiles write one device address in the same kernel.
+; Publishing is not a race you can win. It is a conflict.
+
+region C : f32[1] dev out
+
+kernel clash tiles [2] lanes 1 {
+  store dev C[0] = tile.x
+}

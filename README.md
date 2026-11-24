@@ -4,7 +4,7 @@
 
 > Define computation and information movement before defining the machine that executes them.
 
-**Status:** Foundational research. Specification 0.1 is a founding draft. No compiler, runtime, IR, hardware backend, or performance result is claimed to exist.
+**Status:** Foundational research. The Metis Abstract Machine is a founding draft and is not a normative specification. An experimental reference CPU in [`prototypes/reference-cpu`](prototypes/reference-cpu/README.md) runs one concrete parallel IR. It is not the abstract machine, not a hardware backend, and not a performance result.
 
 ## Founding thesis
 
@@ -50,7 +50,7 @@ The MAM is a conceptual machine defining Metis computation independently of phys
 - `docs/specifications/` — versioned normative specifications
 - `docs/glossary/` — controlled terminology
 - `proposals/` — designs awaiting review
-- `prototypes/` — experimental implementations
+- `prototypes/` — experimental implementations, including a [reference CPU](prototypes/reference-cpu/README.md)
 - `tests/` — conformance and correctness tests
 - `benchmarks/` — reproducible experiments
 - `examples/` — developer examples
@@ -58,7 +58,7 @@ The MAM is a conceptual machine defining Metis computation independently of phys
 
 ## Current milestone
 
-**M0 — Foundational doctrine and research.** Next: define MAM entities, relationships, state, execution, information movement, synchronization, time, and failure semantics.
+**M0 — Foundational doctrine and research.** The abstract machine is still open. A reference-CPU prototype exists so one memory model can be executed and rejected; it does not close M0 or M1.
 
 See [ROADMAP.md](ROADMAP.md), [MAM overview](docs/architecture/MAM/OVERVIEW.md), and [ADR-0001](docs/decisions/ADR-0001-computation-and-information-movement.md).
 

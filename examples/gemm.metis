@@ -1,0 +1,70 @@
+; Staged GEMM. One tile owns a T by T piece of C.
+; Device loads see the snapshot from before this launch.
+; Tile memory crosses lanes only at a barrier.
+; Device stores publish after every tile finishes.
+
+const T = 8
+
+param M : i32 = 32
+param K : i32 = 32
+param N : i32 = 32
+
+region A : f32[M, K] dev in
+region B : f32[K, N] dev in
+region C : f32[M, N] dev out
+
+kernel gemm tiles [ceil(N, T), ceil(M, T)] lanes T {
+  tile As : f32[T, T]
+  tile Bs : f32[T, T]
+  let acc : f32[T] = 0
+
+  let row = tile.y * T + lane.id
+  let col0 = tile.x * T
+
+  for kk in 0 .. ceil(K, T) {
+    let k0 = kk * T
+
+    for t in 0 .. T {
+      let k = k0 + t
+      let a = 0
+      if row < M {
+        if k < K {
+          a = load dev A[row, k]
+        }
+      }
+      store tile As[lane.id, t] = a
+
+      let col = col0 + lane.id
+      let b = 0
+      if k < K {
+        if col < N {
+          b = load dev B[k, col]
+        }
+      }
+      store tile Bs[t, lane.id] = b
+    }
+
+    barrier
+
+    if row < M {
+      for t in 0 .. T {
+        let a = load tile As[lane.id, t]
+        for j in 0 .. T {
+          let b = load tile Bs[t, j]
+          acc[j] = acc[j] + a * b
+        }
+      }
+    }
+
+    barrier
+  }
+
+  if row < M {
+    for j in 0 .. T {
+      let col = col0 + j
+      if col < N {
+        store dev C[row, col] = acc[j]
+      }
+    }
+  }
+}

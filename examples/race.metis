@@ -1,0 +1,11 @@
+; Every lane writes the same tile cell before a barrier.
+; The reference CPU must report a race, not pick a winner.
+
+region C : f32[4] dev out
+
+kernel raced tiles [1] lanes 4 {
+  tile S : f32[1]
+  store tile S[0] = lane.id
+  let mine = load tile S[0]
+  store dev C[lane.id] = mine
+}

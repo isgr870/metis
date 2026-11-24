@@ -1,0 +1,9 @@
+{
+  "name": "@metis/reference-cpu",
+  "private": true,
+  "type": "module",
+  "description": "Experimental Metis IR interpreter and scalar lowering. Not the Metis Abstract Machine.",
+  "scripts": {
+    "test": "node --experimental-strip-types --test src/metis.test.ts"
+  }
+}

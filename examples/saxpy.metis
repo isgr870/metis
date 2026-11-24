@@ -1,0 +1,19 @@
+; SAXPY. Each lane owns one element. No tile memory:
+; there is nothing to say to the lane beside you.
+; Y is inout, so the load sees the old Y and the store
+; publishes the new one at the end of the kernel.
+
+param N : i32 = 1024
+param alpha : f32 = 1.5
+
+region X : f32[N] dev in
+region Y : f32[N] dev inout
+
+kernel saxpy tiles [ceil(N, 32)] lanes 32 {
+  let i = tile.x * 32 + lane.id
+  if i < N {
+    let x = load dev X[i]
+    let y = load dev Y[i]
+    store dev Y[i] = alpha * x + y
+  }
+}

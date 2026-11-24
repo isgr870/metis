@@ -1,0 +1,31 @@
+; Sum, in two supersteps. A tile cannot see another tile's
+; device writes until the kernel publishes.
+; reduce add is a lane-ordered f32 sum, and it barriers.
+
+const L = 8
+
+param N : i32 = 32
+
+region X : f32[N] dev in
+region Part : f32[ceil(N, L)] dev out
+region Total : f32[1] dev out
+
+kernel partial tiles [ceil(N, L)] lanes L {
+  let i = tile.x * L + lane.id
+  let v = 0
+  if i < N {
+    v = load dev X[i]
+  }
+  let sum = reduce add v
+  if lane.id == 0 {
+    store dev Part[tile.x] = sum
+  }
+}
+
+kernel finish tiles [1] lanes 1 {
+  let acc = 0
+  for i in 0 .. ceil(N, L) {
+    acc = acc + load dev Part[i]
+  }
+  store dev Total[0] = acc
+}

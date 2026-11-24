@@ -27,14 +27,21 @@ Milestones advance only when their exit criteria are met; dates are intentionall
 - [ ] Develop small semantic models and counterexamples
 - [ ] Evaluate determinism and nondeterminism boundaries
 
+An experiment, not this milestone: [`prototypes/reference-cpu`](prototypes/reference-cpu/README.md) executes one visibility model and rejects races and publish conflicts. The rules are not yet normative.
+
 ## M3 — Intermediate representation
 - [ ] Compare existing IR approaches
 - [ ] Define representation requirements, types/effects if justified, serialization, and versioning
 - [ ] Prototype verification and transformation rules
 
+The reference CPU has a small surface syntax and a parse tree. That is a prototype, not the representation this milestone asks for.
+
 ## M4 — Reference implementation
 - [ ] Select implementation language based on evidence
 - [ ] Implement minimal reference executor and conformance tests
+
+The prototype is a TypeScript interpreter and a scalar JavaScript lowering. The language was chosen so the experiment could run, not because an implementation language has been selected. Its tests are not conformance tests.
+
 
 ## M5 — Developer platform
 - [ ] Compiler, runtime, libraries, documentation, examples, and first measured backend

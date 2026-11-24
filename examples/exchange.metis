@@ -1,0 +1,18 @@
+; After the barrier, a lane may read what another lane wrote.
+; Each lane publishes the value three slots behind it.
+
+const L = 4
+
+region Out : f32[L] dev out
+
+kernel exchange tiles [1] lanes L {
+  tile S : f32[L]
+  store tile S[lane.id] = lane.id + 1
+  barrier
+  let neighbor = lane.id + 3
+  if neighbor >= L {
+    neighbor = neighbor - L
+  }
+  let v = load tile S[neighbor]
+  store dev Out[lane.id] = v
+}
