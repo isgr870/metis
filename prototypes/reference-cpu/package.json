@@ -4,6 +4,6 @@
   "type": "module",
   "description": "Experimental Metis IR interpreter and scalar lowering. Not the Metis Abstract Machine.",
   "scripts": {
-    "test": "node --experimental-strip-types --test src/metis.test.ts"
+    "test": "node --experimental-strip-types --test src/metis.test.ts src/contract.test.ts"
   }
 }

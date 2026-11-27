@@ -11,6 +11,7 @@ A small explicit parallel IR — lane-private state, tile memory, and device reg
 - A surface syntax for parameters, device regions, kernels, lanes, tile memory, `barrier`, and `reduce add`.
 - An interpreter that enforces the visibility rules in [MODEL.md](MODEL.md).
 - A lowering to scalar JavaScript with the same f32 rounding. The lowering does not check races; the interpreter does. The two must agree when the interpreter accepts the program.
+- A contract gate. It admits a resource only when the resource claims the reference association order, and it does not retry an irreversible effect whose acknowledgement was lost.
 - Kernels in [`examples/`](../../examples): staged GEMM, SAXPY, a two-kernel sum, a lane exchange, and two programs that must be rejected.
 
 ## Reproduce
