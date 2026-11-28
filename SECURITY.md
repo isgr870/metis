@@ -2,8 +2,10 @@
 
 Metis is currently a research and specification project, not a production runtime or security boundary.
 
-For vulnerabilities in future executable components, use GitHub private vulnerability reporting if enabled. If unavailable, contact the repository owner through a verified GitHub profile contact method. Avoid publishing exploit details in public issues before assessment.
+The only executable code in this repository is `prototypes/reference-cpu`. Its parser accepts a small text language and its interpreter enforces one visibility model. That code is not a sandbox, not a privilege boundary, and not a claim that untrusted input is safe to run.
 
-Future reviews should consider memory safety, isolation, parser robustness, compiler correctness, runtime privilege boundaries, resource exhaustion, supply-chain integrity, and cross-domain information disclosure.
+For a defect in that prototype, open a GitHub security advisory if private reporting is enabled. If it is not, contact the repository owner through a verified GitHub profile contact method. Do not publish exploit details in a public issue before that contact.
+
+What an auditor can treat as fact today is written in `docs/legal/AUDIT.md`. That file is not a certification.
 
 No security guarantees are implied.

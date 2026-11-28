@@ -18,3 +18,7 @@ Substantial decisions require an Architecture Decision Record. Accepted ADRs rem
 Keep scope focused; explain rationale; link issues/ADRs; include tests or evidence; state limitations; avoid unrelated changes.
 
 No production implementation or compatibility claim currently exists. Do not add dependencies or select a language without an accepted rationale.
+
+## License
+
+This repository is under the Apache License, Version 2.0 (`LICENSE`, `NOTICE`). A contribution is accepted only under that license. Do not submit work you cannot license that way. There is no copyright assignment, because there is no Metis legal entity to receive one.

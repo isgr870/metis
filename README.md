@@ -6,6 +6,8 @@
 
 **Status:** Foundational research. The Metis Abstract Machine is a founding draft and is not a normative specification. An experimental reference CPU in [`prototypes/reference-cpu`](prototypes/reference-cpu/README.md) runs one concrete parallel IR. It is not the abstract machine, not a hardware backend, and not a performance result.
 
+What an auditor can check today is written in [`docs/legal/AUDIT.md`](docs/legal/AUDIT.md). That file is a project statement. It is not a certification.
+
 ## Founding thesis
 
 Metis treats **computation and information movement as co-equal architectural concerns**. A computational system must define how information is transformed, accessed, transferred, communicated, synchronized, stored, and made available.
