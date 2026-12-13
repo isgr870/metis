@@ -10,7 +10,7 @@ This file is a statement by the project. It is not a certification, an opinion f
 | License | Apache License, Version 2.0. The text is `LICENSE`. The notice is `NOTICE`. |
 | Copyright holder | The authors of the contributions. There is no Metis legal entity to assign copyright to. |
 | Inbound license | A contribution is accepted under Apache-2.0. See `CONTRIBUTING.md`. |
-| Executable code | `prototypes/reference-cpu` only. |
+| Executable code | `prototypes/reference-cpu` only. Its tests can compile generated C with gcc. |
 | Specification | A founding draft. Not normative. Not a conformance target. |
 | Vendored dependencies | None. |
 | External requirement | Node.js 22 or newer, to run the tests. It is not shipped in this repository. |
