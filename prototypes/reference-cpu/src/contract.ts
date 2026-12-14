@@ -49,6 +49,19 @@ export const RELAXED: Resource = {
   unconfirmedEffect: false,
 };
 
+export const SERIAL_C: Resource = {
+  id: "serial-c",
+  name: "Serial C, same association",
+  equivalence: "f32-association",
+  unconfirmedEffect: false,
+};
+
+export const REORDERED: Resource = {
+  id: "reordered",
+  name: "Reversed accumulation",
+  equivalence: "f32-association",
+  unconfirmedEffect: false,
+};
 export const LOST_ACK: Resource = {
   id: "lost-ack",
   name: "Lost acknowledgement",

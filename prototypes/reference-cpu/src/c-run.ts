@@ -3,7 +3,9 @@ import { mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 
-const GCC = ["-std=c11", "-O2", "-fno-fast-math", "-ffp-contract=off", "-fno-associative-math", "-lm"];
+const STRICT = ["-std=c11", "-O2", "-fno-fast-math", "-ffp-contract=off", "-fno-associative-math"];
+
+export const FAST_MATH = ["-std=c11", "-O2", "-ffast-math"];
 
 export type CResult = {
   outputs: Float32Array[];
@@ -11,13 +13,13 @@ export type CResult = {
 };
 
 /** Compile a translation unit that defines metis_run and metis_ok, then run it. */
-export function runC(unit: string, inputs: Float32Array[], reps: number): CResult {
+export function runC(unit: string, inputs: Float32Array[], reps: number, cflags: string[] = STRICT): CResult {
   const dir = mkdtempSync(join(tmpdir(), "metis-c-"));
   const src = join(dir, "unit.c");
   const bin = join(dir, "unit");
   try {
     writeFileSync(src, `#define _POSIX_C_SOURCE 199309L\n${unit}\n${driver(inputs.map((a) => a.length), reps)}`);
-    const compiled = spawnSync("gcc", [...GCC.slice(0, -1), "-o", bin, src, "-lm"], { encoding: "utf8" });
+    const compiled = spawnSync("gcc", [...cflags, "-o", bin, src, "-lm"], { encoding: "utf8" });
     if (compiled.status !== 0) {
       throw new Error(`gcc failed\n${compiled.stderr}\n${compiled.stdout}`);
     }

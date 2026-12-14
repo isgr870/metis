@@ -37,7 +37,7 @@ On this machine, 40 runs of the compiled schedule against ordinary serial C of t
 | SAXPY, N = 1024 | 0.277 ms | 0.007 ms |
 | Two-kernel sum, N = 32 | 0.014 ms | 0.002 ms |
 
-Maximum absolute difference was 0. The explicit schedule is slower. That is a baseline, not a claim of speed, and not a comparison with a GPU.
+Maximum absolute difference was 0. The explicit schedule is slower. That is a baseline, not a claim of speed, and not a comparison with a GPU. A serial C loop in the same association order also matches. Reversing that sum does not, and the contract records the miss as a failed attempt rather than a result. A resource that declares a weaker float contract is not started.
 
 ## Limitations
 
